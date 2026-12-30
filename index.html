@@ -130,6 +130,7 @@
           <span class="chip active" data-cat="Other">Other</span>
           <span class="chip" data-cat="Work">Work</span>
           <span class="chip" data-cat="Personal">Personal</span>
+          <span class="chip" data-cat="Tasks">Tasks</span>
           <span class="chip" data-type="Action">✅ Mark as Action</span>
         </div>
 
@@ -167,6 +168,10 @@
           <div class="stat-num" id="count-personal">0</div>
           <div class="stat-label">Personal</div>
         </div>
+         <div class="stat-box">
+       <div class="stat-num" id="count-tasks">0</div>
+       <div class="stat-label">Tasks</div>
+     </div>
         <div class="stat-box">
           <div class="stat-num" id="count-loops">0</div>
           <div class="stat-label">Open loops</div>
@@ -303,6 +308,7 @@
 
       document.getElementById('count-work').textContent = drops.filter(d => d.category === 'Work').length;
       document.getElementById('count-personal').textContent = drops.filter(d => d.category === 'Personal').length;
+      document.getElementById('count-tasks').textContent = drops.filter(d => d.category === 'Tasks').length;
       document.getElementById('count-loops').textContent = openActions.length;
 
       // Recent Drops (top 5)
