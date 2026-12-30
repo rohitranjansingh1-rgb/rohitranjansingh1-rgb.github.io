@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>MindDrop.</title>
+  <title>KnowledgeCafe.</title>
   <style>
     :root {
       --bg: #f6f7f4;
@@ -101,7 +101,7 @@
   <header>
     <div class="logo">
       <div class="logo-icon">✳</div>
-      <span>MindDrop.</span>
+      <span>KnowledgeCafe.</span>
     </div>
     <button class="settings-btn" onclick="exportNotes()" title="Backup Notes (JSON)">⚙️</button>
   </header>
@@ -397,7 +397,7 @@
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(drops, null, 2));
       const dl = document.createElement('a');
       dl.setAttribute("href", dataStr);
-      dl.setAttribute("download", "minddrop-backup.json");
+      dl.setAttribute("download", "knowledgecafe-backup.json");
       dl.click();
     }
 
