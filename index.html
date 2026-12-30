@@ -1,15 +1,407 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rohit Ranjan Singh</title>
-    <style>
-        body { font-family: system-ui, sans-serif; max-width: 650px; margin: 50px auto; padding: 0 20px; line-height: 1.6; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>MindDrop.</title>
+  <style>
+    :root {
+      --bg: #f6f7f4;
+      --card: #ffffff;
+      --input-bg: #f1f2ee;
+      --green-dark: #386652;
+      --green-light: #e5ede8;
+      --green-bright: #1cb82e;
+      --text-main: #1d2420;
+      --text-muted: #6c7570;
+      --border: #e6e8e3;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text-main); padding-bottom: 90px; }
+
+    /* Header */
+    header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; position: sticky; top: 0; background: var(--bg); z-index: 10; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; }
+    .logo-icon { background: var(--green-bright); color: white; width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; font-size: 18px; }
+    .settings-btn { background: #e9ece6; border: none; width: 38px; height: 38px; border-radius: 10px; font-size: 18px; cursor: pointer; }
+
+    /* Container */
+    .container { max-width: 500px; margin: 0 auto; padding: 0 20px; }
+    .date-label { font-size: 12px; font-weight: 700; letter-spacing: 0.8px; color: var(--green-dark); text-transform: uppercase; margin-top: 8px; }
+    h1 { font-size: 32px; font-weight: 800; margin: 6px 0; letter-spacing: -0.5px; }
+    .subtitle { color: var(--text-muted); font-size: 15px; margin-bottom: 20px; }
+
+    /* Cards */
+    .card { background: var(--card); border-radius: 20px; padding: 24px 20px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); border: 1px solid var(--border); }
+
+    /* Mic Section */
+    .mic-wrapper { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .mic-ring { width: 96px; height: 96px; border-radius: 50%; background: var(--green-light); display: grid; place-items: center; cursor: pointer; transition: transform 0.2s; }
+    .mic-ring.recording { animation: pulse 1.2s infinite; background: #fadbd8; }
+    .mic-btn { width: 72px; height: 72px; border-radius: 50%; background: var(--green-dark); color: white; display: grid; place-items: center; font-size: 28px; border: none; cursor: pointer; }
+    .mic-ring.recording .mic-btn { background: #c0392b; }
+    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
+    .mic-title { font-weight: 700; font-size: 17px; margin-top: 14px; }
+    .mic-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    .divider { display: flex; align-items: center; text-align: center; color: var(--text-muted); font-size: 13px; margin: 20px 0; }
+    .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid var(--border); }
+    .divider:not(:empty)::before { margin-right: 12px; }
+    .divider:not(:empty)::after { margin-left: 12px; }
+
+    /* Input Area */
+    textarea { width: 100%; height: 110px; background: var(--input-bg); border: none; border-radius: 14px; padding: 14px; font-size: 15px; resize: none; color: var(--text-main); outline: none; }
+    .tag-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .chip { padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; background: var(--input-bg); color: var(--text-muted); border: 1px solid transparent; cursor: pointer; }
+    .chip.active { background: var(--green-light); color: var(--green-dark); border-color: var(--green-dark); }
+
+    .card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+    .hint { font-size: 13px; color: var(--text-muted); }
+    .btn-primary { background: var(--green-dark); color: white; border: none; padding: 12px 20px; border-radius: 12px; font-weight: 600; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-primary:active { opacity: 0.9; }
+
+    /* Dashboard Sections (2nd Image) */
+    .section-card h2 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+    .section-card p { color: var(--text-muted); font-size: 14px; margin-bottom: 16px; }
+
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin: 24px 0 12px; }
+    .section-header h3 { font-size: 20px; font-weight: 700; }
+    .link-btn { color: var(--green-dark); font-weight: 600; font-size: 14px; background: none; border: none; cursor: pointer; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px 14px; }
+    .stat-num { font-size: 26px; font-weight: 800; margin-bottom: 4px; }
+    .stat-label { font-size: 13px; color: var(--text-muted); }
+
+    /* Drop Item */
+    .drop-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+    .drop-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .badges { display: flex; gap: 6px; }
+    .badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 12px; background: var(--green-light); color: var(--green-dark); }
+    .badge.neutral { background: var(--input-bg); color: var(--text-muted); }
+    .drop-date { font-size: 12px; color: var(--text-muted); }
+    .drop-title { font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+    .drop-body { font-size: 14px; color: var(--text-muted); white-space: pre-wrap; }
+
+    /* Search & Views */
+    .view { display: none; }
+    .view.active { display: block; }
+    .search-input { width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); font-size: 15px; margin-bottom: 16px; }
+
+    /* Bottom Nav */
+    nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px 14px; z-index: 20; }
+    .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: none; color: var(--text-muted); font-size: 11px; font-weight: 600; cursor: pointer; padding: 6px 12px; border-radius: 12px; }
+    .nav-item.active { background: var(--green-light); color: var(--green-dark); }
+    .nav-icon { font-size: 18px; }
+  </style>
 </head>
 <body>
-    <h1>Hi, I'm Rohit Ranjan Singh</h1>
-    <p>Welcome to my personal website hosted on GitHub Pages.</p>
+
+  <header>
+    <div class="logo">
+      <div class="logo-icon">✳</div>
+      <span>MindDrop.</span>
+    </div>
+    <button class="settings-btn" onclick="exportNotes()" title="Backup Notes (JSON)">⚙️</button>
+  </header>
+
+  <div class="container">
+    <!-- CAPTURE VIEW -->
+    <div id="view-capture" class="view active">
+      <div class="date-label" id="today-date">WEDNESDAY, DECEMBER 30</div>
+      <h1>Clear your mind.</h1>
+      <p class="subtitle">Whatever you’re thinking, drop it here.</p>
+
+      <div class="card">
+        <div class="mic-wrapper">
+          <div class="mic-ring" id="mic-ring" onclick="toggleRecording()">
+            <button class="mic-btn" type="button">🎙️</button>
+          </div>
+          <div class="mic-title" id="mic-status">Tap to record</div>
+          <div class="mic-sub">Voice → searchable text on this device</div>
+        </div>
+
+        <div class="divider">or write it down</div>
+
+        <textarea id="note-input" placeholder="Need to call someone, an idea I had, something I want to remember..."></textarea>
+
+        <div class="tag-row" id="category-chips">
+          <span class="chip active" data-cat="Other">Other</span>
+          <span class="chip" data-cat="Work">Work</span>
+          <span class="chip" data-cat="Personal">Personal</span>
+          <span class="chip" data-type="Action">✅ Mark as Action</span>
+        </div>
+
+        <div class="card-footer">
+          <span class="hint">No titles or tags needed.</span>
+          <button class="btn-primary" onclick="saveDrop()">Drop thought ↗</button>
+        </div>
+      </div>
+
+      <!-- My Actions Summary -->
+      <div class="card section-card">
+        <h2>My actions</h2>
+        <p id="action-stats">0 outstanding · 0 due today · 0 overdue</p>
+        <button class="btn-primary" onclick="switchTab('actions')">View actions ↗</button>
+      </div>
+
+      <!-- Today's Summary -->
+      <div class="card section-card">
+        <h2>Today’s summary</h2>
+        <p>Bring all of today’s drops together in one digest.</p>
+        <button class="btn-primary" onclick="switchTab('insights')">View daily summary ↗</button>
+      </div>
+
+      <!-- On Your Mind -->
+      <div class="section-header">
+        <h3>On your mind</h3>
+        <button class="link-btn" onclick="switchTab('thoughts')">View all →</button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-num" id="count-work">0</div>
+          <div class="stat-label">Work</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="count-personal">0</div>
+          <div class="stat-label">Personal</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="count-loops">0</div>
+          <div class="stat-label">Open loops</div>
+        </div>
+      </div>
+
+      <!-- Recent Drops -->
+      <div class="section-header">
+        <h3>Recent drops</h3>
+      </div>
+      <div id="recent-list"></div>
+    </div>
+
+    <!-- THOUGHTS VIEW -->
+    <div id="view-thoughts" class="view">
+      <h1>All Thoughts</h1>
+      <p class="subtitle">Search everything stored on this device.</p>
+      <input type="text" class="search-input" id="search-box" placeholder="Search notes..." oninput="renderLists()">
+      <div id="all-thoughts-list"></div>
+    </div>
+
+    <!-- ACTIONS VIEW -->
+    <div id="view-actions" class="view">
+      <h1>My Actions</h1>
+      <p class="subtitle">Tap an action to mark it complete.</p>
+      <div id="actions-list"></div>
+    </div>
+
+    <!-- INSIGHTS / SUMMARY VIEW -->
+    <div id="view-insights" class="view">
+      <h1>Today's Digest</h1>
+      <p class="subtitle">Everything you captured today.</p>
+      <div id="digest-list"></div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav>
+    <button class="nav-item active" data-tab="capture" onclick="switchTab('capture')">
+      <span class="nav-icon">✳</span>
+      <span>Capture</span>
+    </button>
+    <button class="nav-item" data-tab="thoughts" onclick="switchTab('thoughts')">
+      <span class="nav-icon">📄</span>
+      <span>Thoughts</span>
+    </button>
+    <button class="nav-item" data-tab="actions" onclick="switchTab('actions')">
+      <span class="nav-icon">✓</span>
+      <span>Actions</span>
+    </button>
+    <button class="nav-item" data-tab="insights" onclick="switchTab('insights')">
+      <span class="nav-icon">◈</span>
+      <span>Insights</span>
+    </button>
+  </nav>
+
+  <script>
+    // Set current date
+    const options = { weekday: 'long', month: 'long', day: 'numeric' };
+    document.getElementById('today-date').textContent = new Date().toLocaleDateString('en-US', options).toUpperCase();
+
+    // State
+    let drops = JSON.parse(localStorage.getItem('minddrop_notes') || '[]');
+    let selectedCategory = 'Other';
+    let isAction = false;
+
+    // Chip selection logic
+    document.querySelectorAll('#category-chips .chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        if (chip.dataset.cat) {
+          document.querySelectorAll('[data-cat]').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          selectedCategory = chip.dataset.cat;
+        } else if (chip.dataset.type) {
+          isAction = !isAction;
+          chip.classList.toggle('active', isAction);
+        }
+      });
+    });
+
+    // Save Note
+    function saveDrop() {
+      const input = document.getElementById('note-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const lines = text.split('\n');
+      const title = lines[0].slice(0, 50);
+      const body = lines.length > 1 ? lines.slice(1).join('\n') : text;
+
+      const newDrop = {
+        id: Date.now(),
+        title,
+        body,
+        fullText: text,
+        category: selectedCategory,
+        type: isAction ? 'Action' : 'Thought',
+        completed: false,
+        dateStr: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+        isoDate: new Date().toISOString().split('T')[0]
+      };
+
+      drops.unshift(newDrop);
+      localStorage.setItem('minddrop_notes', JSON.stringify(drops));
+      input.value = '';
+      isAction = false;
+      document.querySelector('[data-type]').classList.remove('active');
+      renderLists();
+    }
+
+    // Toggle Action Complete
+    function toggleComplete(id) {
+      drops = drops.map(d => d.id === id ? { ...d, completed: !d.completed } : d);
+      localStorage.setItem('minddrop_notes', JSON.stringify(drops));
+      renderLists();
+    }
+
+    // Delete Note
+    function deleteDrop(id) {
+      if (!confirm('Delete this drop?')) return;
+      drops = drops.filter(d => d.id !== id);
+      localStorage.setItem('minddrop_notes', JSON.stringify(drops));
+      renderLists();
+    }
+
+    // Render UI
+    function renderLists() {
+      const todayIso = new Date().toISOString().split('T')[0];
+      const openActions = drops.filter(d => d.type === 'Action' && !d.completed);
+      const dueToday = openActions.filter(d => d.isoDate === todayIso);
+
+      document.getElementById('action-stats').textContent =
+        `${openActions.length} outstanding · ${dueToday.length} due today · 0 overdue`;
+
+      document.getElementById('count-work').textContent = drops.filter(d => d.category === 'Work').length;
+      document.getElementById('count-personal').textContent = drops.filter(d => d.category === 'Personal').length;
+      document.getElementById('count-loops').textContent = openActions.length;
+
+      // Recent Drops (top 5)
+      document.getElementById('recent-list').innerHTML = drops.slice(0, 5).map(renderCard).join('') || '<p class="subtitle">No drops yet. Write or record one above!</p>';
+
+      // All Thoughts with search
+      const query = document.getElementById('search-box').value.toLowerCase();
+      const filtered = drops.filter(d => d.fullText.toLowerCase().includes(query) || d.category.toLowerCase().includes(query));
+      document.getElementById('all-thoughts-list').innerHTML = filtered.map(renderCard).join('');
+
+      // Actions View
+      document.getElementById('actions-list').innerHTML = drops.filter(d => d.type === 'Action').map(renderCard).join('') || '<p class="subtitle">No action items yet.</p>';
+
+      // Today's Digest
+      document.getElementById('digest-list').innerHTML = drops.filter(d => d.isoDate === todayIso).map(renderCard).join('') || '<p class="subtitle">Nothing captured today yet.</p>';
+    }
+
+    function renderCard(d) {
+      return `
+        <div class="drop-card" style="opacity: ${d.completed ? '0.55' : '1'}">
+          <div class="drop-meta">
+            <div class="badges">
+              <span class="badge">${d.category}</span>
+              <span class="badge neutral">${d.type}</span>
+            </div>
+            <div>
+              <span class="drop-date">${d.dateStr}</span>
+              <button onclick="deleteDrop(${d.id})" style="border:none;background:none;color:#999;margin-left:8px;cursor:pointer;">✕</button>
+            </div>
+          </div>
+          <div class="drop-title" style="text-decoration: ${d.completed ? 'line-through' : 'none'}">${escapeHtml(d.title)}</div>
+          <div class="drop-body">${escapeHtml(d.body)}</div>
+          ${d.type === 'Action' ? `<button onclick="toggleComplete(${d.id})" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg);font-size:12px;font-weight:600;cursor:pointer;">${d.completed ? '↩ Undo' : '✓ Mark Done'}</button>` : ''}
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    // Navigation Tabs
+    function switchTab(tabName) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + tabName).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    // Voice to Text (Web Speech API)
+    let recognition;
+    let isRecording = false;
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      recognition = new SpeechRecognition();
+      recognition.continuous = true;
+      recognition.interimResults = true;
+
+      recognition.onresult = (event) => {
+        let transcript = '';
+        for (let i = 0; i < event.results.length; i++) {
+          transcript += event.results[i][0].transcript;
+        }
+        document.getElementById('note-input').value = transcript;
+      };
+
+      recognition.onend = () => {
+        isRecording = false;
+        document.getElementById('mic-ring').classList.remove('recording');
+        document.getElementById('mic-status').textContent = 'Tap to record';
+      };
+    }
+
+    function toggleRecording() {
+      if (!recognition) {
+        alert('Voice recognition is not supported in this browser. Try Chrome or Safari.');
+        return;
+      }
+      if (isRecording) {
+        recognition.stop();
+      } else {
+        recognition.start();
+        isRecording = true;
+        document.getElementById('mic-ring').classList.add('recording');
+        document.getElementById('mic-status').textContent = 'Listening... Tap to stop';
+      }
+    }
+
+    // Backup Notes via Gear Icon
+    function exportNotes() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(drops, null, 2));
+      const dl = document.createElement('a');
+      dl.setAttribute("href", dataStr);
+      dl.setAttribute("download", "minddrop-backup.json");
+      dl.click();
+    }
+
+    renderLists();
+  </script>
 </body>
 </html>
