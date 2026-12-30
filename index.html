@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>KnowledgeCafe.</title>
+  <title>KnowledgeCafe</title>
   <style>
     :root {
-      --bg: #f6f7f4;
+      --bg: #ffffff;
       --card: #ffffff;
       --input-bg: #f1f2ee;
       --green-dark: #386652;
@@ -15,10 +15,11 @@
       --text-main: #1d2420;
       --text-muted: #6c7570;
       --border: #e6e8e3;
+      --danger: #d9534f;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text-main); padding-bottom: 90px; }
+    body { background: var(--bg); color: var(--text-main); padding-bottom: 95px; }
 
     /* Header */
     header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; position: sticky; top: 0; background: var(--bg); z-index: 10; }
@@ -26,55 +27,67 @@
     .logo-icon { background: var(--green-bright); color: white; width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; font-size: 18px; }
     .settings-btn { background: #e9ece6; border: none; width: 38px; height: 38px; border-radius: 10px; font-size: 18px; cursor: pointer; }
 
-    /* Container */
+    /* Container & Headings */
     .container { max-width: 500px; margin: 0 auto; padding: 0 20px; }
-    .date-label { font-size: 12px; font-weight: 700; letter-spacing: 0.8px; color: var(--green-dark); text-transform: uppercase; margin-top: 8px; }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.8px; color: var(--green-dark); text-transform: uppercase; margin-top: 8px; }
     h1 { font-size: 32px; font-weight: 800; margin: 6px 0; letter-spacing: -0.5px; }
-    .subtitle { color: var(--text-muted); font-size: 15px; margin-bottom: 20px; }
+    .subtitle { color: var(--text-muted); font-size: 15px; margin-bottom: 18px; line-height: 1.4; }
 
     /* Cards */
-    .card { background: var(--card); border-radius: 20px; padding: 24px 20px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); border: 1px solid var(--border); }
+    .card { background: var(--card); border-radius: 20px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); border: 1px solid var(--border); }
 
     /* Mic Section */
     .mic-wrapper { display: flex; flex-direction: column; align-items: center; text-align: center; }
-    .mic-ring { width: 96px; height: 96px; border-radius: 50%; background: var(--green-light); display: grid; place-items: center; cursor: pointer; transition: transform 0.2s; }
+    .mic-ring { width: 92px; height: 92px; border-radius: 50%; background: var(--green-light); display: grid; place-items: center; cursor: pointer; transition: transform 0.2s; }
     .mic-ring.recording { animation: pulse 1.2s infinite; background: #fadbd8; }
-    .mic-btn { width: 72px; height: 72px; border-radius: 50%; background: var(--green-dark); color: white; display: grid; place-items: center; font-size: 28px; border: none; cursor: pointer; }
+    .mic-btn { width: 68px; height: 68px; border-radius: 50%; background: var(--green-dark); color: white; display: grid; place-items: center; font-size: 26px; border: none; cursor: pointer; }
     .mic-ring.recording .mic-btn { background: #c0392b; }
     @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
-    .mic-title { font-weight: 700; font-size: 17px; margin-top: 14px; }
+    .mic-title { font-weight: 700; font-size: 17px; margin-top: 12px; }
     .mic-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
 
-    .divider { display: flex; align-items: center; text-align: center; color: var(--text-muted); font-size: 13px; margin: 20px 0; }
+    .divider { display: flex; align-items: center; text-align: center; color: var(--text-muted); font-size: 13px; margin: 18px 0; }
     .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid var(--border); }
     .divider:not(:empty)::before { margin-right: 12px; }
     .divider:not(:empty)::after { margin-left: 12px; }
 
-    /* Input Area */
-    textarea { width: 100%; height: 110px; background: var(--input-bg); border: none; border-radius: 14px; padding: 14px; font-size: 15px; resize: none; color: var(--text-main); outline: none; }
-    .tag-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-    .chip { padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; background: var(--input-bg); color: var(--text-muted); border: 1px solid transparent; cursor: pointer; }
+    /* Inputs & Chips */
+    textarea, .search-input { width: 100%; background: var(--input-bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px; font-size: 15px; color: var(--text-main); outline: none; }
+    textarea { height: 100px; resize: none; }
+    .search-input { margin-bottom: 14px; background: var(--card); }
+
+    .pill-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; scrollbar-width: none; }
+    .pill-scroll::-webkit-scrollbar { display: none; }
+    .chip { padding: 7px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; background: var(--input-bg); color: var(--text-muted); border: 1px solid var(--border); cursor: pointer; white-space: nowrap; }
     .chip.active { background: var(--green-light); color: var(--green-dark); border-color: var(--green-dark); }
 
     .card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
     .hint { font-size: 13px; color: var(--text-muted); }
-    .btn-primary { background: var(--green-dark); color: white; border: none; padding: 12px 20px; border-radius: 12px; font-weight: 600; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
-    .btn-primary:active { opacity: 0.9; }
+    .btn-primary { background: var(--green-dark); color: white; border: none; padding: 11px 18px; border-radius: 12px; font-weight: 600; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-outline { background: var(--card); color: var(--text-main); border: 1px solid var(--border); padding: 10px 14px; border-radius: 12px; font-weight: 600; font-size: 13px; cursor: pointer; }
 
-    /* Dashboard Sections (2nd Image) */
-    .section-card h2 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
-    .section-card p { color: var(--text-muted); font-size: 14px; margin-bottom: 16px; }
+    /* Stats & Briefing Grids */
+    .briefing-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .briefing-header h2 { font-size: 18px; font-weight: 700; }
+    .briefing-sub { font-size: 13px; color: var(--text-muted); }
+    .stats-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stats-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .stat-box { background: var(--input-bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px 12px; }
+    .stat-num { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+    .stat-num.danger { color: var(--danger); }
+    .stat-label { font-size: 12px; color: var(--text-muted); line-height: 1.2; }
 
-    .section-header { display: flex; justify-content: space-between; align-items: center; margin: 24px 0 12px; }
-    .section-header h3 { font-size: 20px; font-weight: 700; }
+    /* Date Row in Insights */
+    .date-row { display: flex; align-items: center; gap: 10px; margin: 12px 0 14px; font-size: 14px; color: var(--text-muted); }
+    .date-picker { padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--input-bg); font-weight: 600; color: var(--text-main); font-size: 14px; }
+
+    /* Section Header & Count */
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin: 22px 0 12px; }
+    .section-header h3 { font-size: 19px; font-weight: 700; }
     .link-btn { color: var(--green-dark); font-weight: 600; font-size: 14px; background: none; border: none; cursor: pointer; }
+    .count-label { font-size: 13px; color: var(--text-muted); margin: 8px 0 12px; }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px 14px; }
-    .stat-num { font-size: 26px; font-weight: 800; margin-bottom: 4px; }
-    .stat-label { font-size: 13px; color: var(--text-muted); }
-
-    /* Drop Item */
+    /* Drop Item Cards */
     .drop-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
     .drop-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .badges { display: flex; gap: 6px; }
@@ -83,15 +96,13 @@
     .drop-date { font-size: 12px; color: var(--text-muted); }
     .drop-title { font-weight: 700; font-size: 16px; margin-bottom: 4px; }
     .drop-body { font-size: 14px; color: var(--text-muted); white-space: pre-wrap; }
+    .empty-box { border: 1px dashed var(--border); border-radius: 16px; padding: 28px 20px; text-align: center; color: var(--text-muted); font-size: 14px; line-height: 1.5; }
 
-    /* Search & Views */
+    /* Views & Bottom Nav */
     .view { display: none; }
     .view.active { display: block; }
-    .search-input { width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); font-size: 15px; margin-bottom: 16px; }
-
-    /* Bottom Nav */
     nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px 14px; z-index: 20; }
-    .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: none; color: var(--text-muted); font-size: 11px; font-weight: 600; cursor: pointer; padding: 6px 12px; border-radius: 12px; }
+    .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: none; color: var(--text-muted); font-size: 11px; font-weight: 600; cursor: pointer; padding: 6px 10px; border-radius: 12px; }
     .nav-item.active { background: var(--green-light); color: var(--green-dark); }
     .nav-icon { font-size: 18px; }
   </style>
@@ -100,16 +111,16 @@
 
   <header>
     <div class="logo">
-      <div class="logo-icon">✳</div>
-      <span>KnowledgeCafe.</span>
+      <div class="logo-icon">☕</div>
+      <span>KnowledgeCafe</span>
     </div>
     <button class="settings-btn" onclick="exportNotes()" title="Backup Notes (JSON)">⚙️</button>
   </header>
 
   <div class="container">
-    <!-- CAPTURE VIEW -->
+    <!-- 1. CAPTURE VIEW -->
     <div id="view-capture" class="view active">
-      <div class="date-label" id="today-date">WEDNESDAY, DECEMBER 30</div>
+      <div class="eyebrow" id="today-date">WEDNESDAY, DECEMBER 30</div>
       <h1>Clear your mind.</h1>
       <p class="subtitle">Whatever you’re thinking, drop it here.</p>
 
@@ -126,7 +137,7 @@
 
         <textarea id="note-input" placeholder="Need to call someone, an idea I had, something I want to remember..."></textarea>
 
-        <div class="tag-row" id="category-chips">
+        <div class="pill-scroll" id="category-chips" style="margin-top: 12px; margin-bottom: 0;">
           <span class="chip active" data-cat="Other">Other</span>
           <span class="chip" data-cat="Work">Work</span>
           <span class="chip" data-cat="Personal">Personal</span>
@@ -140,105 +151,178 @@
         </div>
       </div>
 
-      <!-- My Actions Summary -->
-      <div class="card section-card">
-        <h2>My actions</h2>
-        <p id="action-stats">0 outstanding · 0 due today · 0 overdue</p>
+      <div class="card">
+        <h2 style="font-size:19px; margin-bottom:4px;">My actions</h2>
+        <p class="subtitle" id="capture-action-stats" style="margin-bottom:14px;">0 outstanding · 0 due today · 0 overdue</p>
         <button class="btn-primary" onclick="switchTab('actions')">View actions ↗</button>
       </div>
 
-      <!-- Today's Summary -->
-      <div class="card section-card">
-        <h2>Today’s summary</h2>
-        <p>Bring all of today’s drops together in one digest.</p>
+      <div class="card">
+        <h2 style="font-size:19px; margin-bottom:4px;">Today’s summary</h2>
+        <p class="subtitle" style="margin-bottom:14px;">Bring all of today’s drops together in one digest.</p>
         <button class="btn-primary" onclick="switchTab('insights')">View daily summary ↗</button>
       </div>
 
-      <!-- On Your Mind -->
       <div class="section-header">
         <h3>On your mind</h3>
         <button class="link-btn" onclick="switchTab('thoughts')">View all →</button>
       </div>
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-num" id="count-work">0</div>
-          <div class="stat-label">Work</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num" id="count-personal">0</div>
-          <div class="stat-label">Personal</div>
-        </div>
-         <div class="stat-box">
-       <div class="stat-num" id="count-tasks">0</div>
-       <div class="stat-label">Tasks</div>
-     </div>
-        <div class="stat-box">
-          <div class="stat-num" id="count-loops">0</div>
-          <div class="stat-label">Open loops</div>
-        </div>
+      <div class="stats-grid-4">
+        <div class="stat-box"><div class="stat-num" id="count-work">0</div><div class="stat-label">Work</div></div>
+        <div class="stat-box"><div class="stat-num" id="count-personal">0</div><div class="stat-label">Personal</div></div>
+        <div class="stat-box"><div class="stat-num" id="count-tasks">0</div><div class="stat-label">Tasks</div></div>
+        <div class="stat-box"><div class="stat-num" id="count-loops">0</div><div class="stat-label">Open loops</div></div>
       </div>
 
-      <!-- Recent Drops -->
-      <div class="section-header">
-        <h3>Recent drops</h3>
-      </div>
+      <div class="section-header"><h3>Recent drops</h3></div>
       <div id="recent-list"></div>
     </div>
 
-    <!-- THOUGHTS VIEW -->
+    <!-- 2. THOUGHTS VIEW (Screenshot 3) -->
     <div id="view-thoughts" class="view">
-      <h1>All Thoughts</h1>
-      <p class="subtitle">Search everything stored on this device.</p>
-      <input type="text" class="search-input" id="search-box" placeholder="Search notes..." oninput="renderLists()">
+      <div class="eyebrow">YOUR LIBRARY</div>
+      <h1>Thoughts.</h1>
+      <p class="subtitle">Everything you've dropped, in one place.</p>
+      <input type="text" class="search-input" id="thoughts-search" placeholder="Search thoughts, topics or people..." oninput="renderAll()">
+      <div class="pill-scroll" id="thoughts-cat-pills">
+        <span class="chip active" onclick="setFilter('thoughtsCat', 'All', this)">All</span>
+        <span class="chip" onclick="setFilter('thoughtsCat', 'Work', this)">Work</span>
+        <span class="chip" onclick="setFilter('thoughtsCat', 'Personal', this)">Personal</span>
+        <span class="chip" onclick="setFilter('thoughtsCat', 'Tasks', this)">Tasks</span>
+        <span class="chip" onclick="setFilter('thoughtsCat', 'Other', this)">Other</span>
+      </div>
+      <div class="count-label" id="thoughts-count">0 thoughts</div>
       <div id="all-thoughts-list"></div>
     </div>
 
-    <!-- ACTIONS VIEW -->
+    <!-- 3. ACTIONS VIEW (Screenshot 2) -->
     <div id="view-actions" class="view">
-      <h1>My Actions</h1>
-      <p class="subtitle">Tap an action to mark it complete.</p>
+      <div class="eyebrow">FOLLOW THROUGH</div>
+      <h1>My actions.</h1>
+      <p class="subtitle">Actions extracted from your drops. Clear them without losing the original thought.</p>
+
+      <div class="card">
+        <div class="briefing-header">
+          <h2>Today's briefing</h2>
+          <span class="briefing-sub" id="completed-today-label">0 completed today</span>
+        </div>
+        <div class="stats-grid-3">
+          <div class="stat-box"><div class="stat-num" id="brief-due">0</div><div class="stat-label">Due today</div></div>
+          <div class="stat-box"><div class="stat-num danger" id="brief-overdue">0</div><div class="stat-label">Overdue</div></div>
+          <div class="stat-box"><div class="stat-num" id="brief-waiting">0</div><div class="stat-label">Waiting</div></div>
+        </div>
+      </div>
+
+      <input type="text" class="search-input" id="actions-search" placeholder="Search actions or people..." oninput="renderAll()">
+
+      <div class="pill-scroll">
+        <span class="chip active" onclick="setFilter('actionsCat', 'All', this)">All</span>
+        <span class="chip" onclick="setFilter('actionsCat', 'Work', this)">Work</span>
+        <span class="chip" onclick="setFilter('actionsCat', 'Personal', this)">Personal</span>
+        <span class="chip" onclick="setFilter('actionsCat', 'Tasks', this)">Tasks</span>
+        <span class="chip" onclick="setFilter('actionsCat', 'Other', this)">Other</span>
+      </div>
+
+      <div class="pill-scroll">
+        <span class="chip active" onclick="setFilter('actionsStatus', 'Active', this)">Active</span>
+        <span class="chip" onclick="setFilter('actionsStatus', 'Due today', this)">Due today</span>
+        <span class="chip" onclick="setFilter('actionsStatus', 'Overdue', this)">Overdue</span>
+        <span class="chip" onclick="setFilter('actionsStatus', 'Completed', this)">Completed</span>
+      </div>
+
+      <div class="count-label" id="actions-count">0 actions</div>
       <div id="actions-list"></div>
     </div>
 
-    <!-- INSIGHTS / SUMMARY VIEW -->
+    <!-- 4. INSIGHTS / DAILY DIGEST VIEW (Screenshot 1) -->
     <div id="view-insights" class="view">
-      <h1>Today's Digest</h1>
-      <p class="subtitle">Everything you captured today.</p>
+      <div class="eyebrow">REFLECTION</div>
+      <h1>Daily digest.</h1>
+      <p class="subtitle">A consolidated view of your drops, whenever you want to reflect.</p>
+
+      <div class="pill-scroll">
+        <span class="chip active" onclick="setFilter('digestRange', 'Daily', this)">Daily</span>
+        <span class="chip" onclick="setFilter('digestRange', '7', this)">Last 7 days</span>
+        <span class="chip" onclick="setFilter('digestRange', '30', this)">Last 30 days</span>
+      </div>
+
+      <div class="date-row" id="date-picker-row">
+        <span>Choose a day</span>
+        <input type="date" class="date-picker" id="digest-date" onchange="renderAll()">
+        <button class="btn-outline" onclick="setDigestToday()">Today</button>
+      </div>
+
+      <div class="pill-scroll">
+        <span class="chip active" onclick="setFilter('digestCat', 'All', this)">All</span>
+        <span class="chip" onclick="setFilter('digestCat', 'Work', this)">Work</span>
+        <span class="chip" onclick="setFilter('digestCat', 'Personal', this)">Personal</span>
+        <span class="chip" onclick="setFilter('digestCat', 'Tasks', this)">Tasks</span>
+        <span class="chip" onclick="setFilter('digestCat', 'Other', this)">Other</span>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:19px; margin-bottom:4px;" id="digest-card-title">Today's summary</h2>
+        <p class="subtitle" style="font-size:13px; margin-bottom:14px;">Generated from saved thoughts on this device. No AI download required.</p>
+        <div class="stats-grid-3" style="margin-bottom: 16px;">
+          <div class="stat-box"><div class="stat-num" id="dig-drops">0</div><div class="stat-label">Drops</div></div>
+          <div class="stat-box"><div class="stat-num" id="dig-thoughts">0</div><div class="stat-label">Searchable thoughts</div></div>
+          <div class="stat-box"><div class="stat-num" id="dig-loops">0</div><div class="stat-label">Open loops</div></div>
+        </div>
+        <button class="btn-outline" onclick="copyDigestSummary()" id="copy-btn">Copy summary</button>
+      </div>
+
       <div id="digest-list"></div>
+    </div>
+
+    <!-- 5. ASK VIEW -->
+    <div id="view-ask" class="view">
+      <div class="eyebrow">RECALL</div>
+      <h1>Ask your notes.</h1>
+      <p class="subtitle">Type a keyword or question to surface matching drops from your device.</p>
+      <input type="text" class="search-input" id="ask-input" placeholder="e.g. What did I note about work or calls?" oninput="renderAll()">
+      <div id="ask-results"></div>
     </div>
   </div>
 
   <!-- BOTTOM NAVIGATION -->
   <nav>
     <button class="nav-item active" data-tab="capture" onclick="switchTab('capture')">
-      <span class="nav-icon">✳</span>
-      <span>Capture</span>
+      <span class="nav-icon">✳</span><span>Capture</span>
     </button>
     <button class="nav-item" data-tab="thoughts" onclick="switchTab('thoughts')">
-      <span class="nav-icon">📄</span>
-      <span>Thoughts</span>
+      <span class="nav-icon">📄</span><span>Thoughts</span>
     </button>
     <button class="nav-item" data-tab="actions" onclick="switchTab('actions')">
-      <span class="nav-icon">✓</span>
-      <span>Actions</span>
+      <span class="nav-icon">✓</span><span>Actions</span>
     </button>
     <button class="nav-item" data-tab="insights" onclick="switchTab('insights')">
-      <span class="nav-icon">◈</span>
-      <span>Insights</span>
+      <span class="nav-icon">◈</span><span>Insights</span>
+    </button>
+    <button class="nav-item" data-tab="ask" onclick="switchTab('ask')">
+      <span class="nav-icon">✦</span><span>Ask</span>
     </button>
   </nav>
 
   <script>
-    // Set current date
-    const options = { weekday: 'long', month: 'long', day: 'numeric' };
-    document.getElementById('today-date').textContent = new Date().toLocaleDateString('en-US', options).toUpperCase();
+    const STORAGE_KEY = 'knowledgecafe_notes';
+    const todayIso = () => new Date().toISOString().split('T')[0];
 
-    // State
-    let drops = JSON.parse(localStorage.getItem('minddrop_notes') || '[]');
+    document.getElementById('today-date').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }).toUpperCase();
+    document.getElementById('digest-date').value = todayIso();
+
+    let drops = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
     let selectedCategory = 'Other';
     let isAction = false;
 
-    // Chip selection logic
+    const filters = {
+      thoughtsCat: 'All',
+      actionsCat: 'All',
+      actionsStatus: 'Active',
+      digestRange: 'Daily',
+      digestCat: 'All'
+    };
+
+    // Capture Chip Selection
     document.querySelectorAll('#category-chips .chip').forEach(chip => {
       chip.addEventListener('click', () => {
         if (chip.dataset.cat) {
@@ -252,83 +336,145 @@
       });
     });
 
-    // Save Note
+    function setFilter(key, value, el) {
+      filters[key] = value;
+      el.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      if (key === 'digestRange') {
+        document.getElementById('date-picker-row').style.display = value === 'Daily' ? 'flex' : 'none';
+        document.getElementById('digest-card-title').textContent = value === 'Daily' ? 'Summary' : `Last ${value} days summary`;
+      }
+      renderAll();
+    }
+
+    function setDigestToday() {
+      document.getElementById('digest-date').value = todayIso();
+      renderAll();
+    }
+
     function saveDrop() {
       const input = document.getElementById('note-input');
       const text = input.value.trim();
       if (!text) return;
 
       const lines = text.split('\n');
-      const title = lines[0].slice(0, 50);
+      const title = lines[0].slice(0, 60);
       const body = lines.length > 1 ? lines.slice(1).join('\n') : text;
+      const makeAction = isAction || selectedCategory === 'Tasks';
 
-      const newDrop = {
+      drops.unshift({
         id: Date.now(),
         title,
         body,
         fullText: text,
         category: selectedCategory,
-        type: isAction ? 'Action' : 'Thought',
+        type: makeAction ? 'Action' : 'Thought',
         completed: false,
+        completedDate: null,
         dateStr: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-        isoDate: new Date().toISOString().split('T')[0]
-      };
+        isoDate: todayIso()
+      });
 
-      drops.unshift(newDrop);
-      localStorage.setItem('minddrop_notes', JSON.stringify(drops));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(drops));
       input.value = '';
       isAction = false;
       document.querySelector('[data-type]').classList.remove('active');
-      renderLists();
+      renderAll();
     }
 
-    // Toggle Action Complete
     function toggleComplete(id) {
-      drops = drops.map(d => d.id === id ? { ...d, completed: !d.completed } : d);
-      localStorage.setItem('minddrop_notes', JSON.stringify(drops));
-      renderLists();
+      drops = drops.map(d => {
+        if (d.id !== id) return d;
+        const done = !d.completed;
+        return { ...d, completed: done, completedDate: done ? todayIso() : null };
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(drops));
+      renderAll();
     }
 
-    // Delete Note
     function deleteDrop(id) {
       if (!confirm('Delete this drop?')) return;
       drops = drops.filter(d => d.id !== id);
-      localStorage.setItem('minddrop_notes', JSON.stringify(drops));
-      renderLists();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(drops));
+      renderAll();
     }
 
-    // Render UI
-    function renderLists() {
-      const todayIso = new Date().toISOString().split('T')[0];
-      const openActions = drops.filter(d => d.type === 'Action' && !d.completed);
-      const dueToday = openActions.filter(d => d.isoDate === todayIso);
+    function renderAll() {
+      const today = todayIso();
+      const allActions = drops.filter(d => d.type === 'Action');
+      const openActions = allActions.filter(d => !d.completed);
+      const dueToday = openActions.filter(d => d.isoDate === today);
+      const overdue = openActions.filter(d => d.isoDate < today);
+      const completedToday = allActions.filter(d => d.completed && d.completedDate === today);
 
-      document.getElementById('action-stats').textContent =
-        `${openActions.length} outstanding · ${dueToday.length} due today · 0 overdue`;
-
+      // Capture View Stats
+      document.getElementById('capture-action-stats').textContent = `${openActions.length} outstanding · ${dueToday.length} due today · ${overdue.length} overdue`;
       document.getElementById('count-work').textContent = drops.filter(d => d.category === 'Work').length;
       document.getElementById('count-personal').textContent = drops.filter(d => d.category === 'Personal').length;
       document.getElementById('count-tasks').textContent = drops.filter(d => d.category === 'Tasks').length;
       document.getElementById('count-loops').textContent = openActions.length;
+      document.getElementById('recent-list').innerHTML = drops.slice(0, 5).map(renderCard).join('') || '<div class="empty-box">No drops yet. Write or record one above!</div>';
 
-      // Recent Drops (top 5)
-      document.getElementById('recent-list').innerHTML = drops.slice(0, 5).map(renderCard).join('') || '<p class="subtitle">No drops yet. Write or record one above!</p>';
-
-      // All Thoughts with search
-      const query = document.getElementById('search-box').value.toLowerCase();
-      const filtered = drops.filter(d => d.fullText.toLowerCase().includes(query) || d.category.toLowerCase().includes(query));
-      document.getElementById('all-thoughts-list').innerHTML = filtered.map(renderCard).join('');
+      // Thoughts View
+      const tQuery = document.getElementById('thoughts-search').value.toLowerCase();
+      const filteredThoughts = drops.filter(d => {
+        const matchCat = filters.thoughtsCat === 'All' || d.category === filters.thoughtsCat;
+        const matchText = d.fullText.toLowerCase().includes(tQuery) || d.category.toLowerCase().includes(tQuery);
+        return matchCat && matchText;
+      });
+      document.getElementById('thoughts-count').textContent = `${filteredThoughts.length} ${filteredThoughts.length === 1 ? 'thought' : 'thoughts'}`;
+      document.getElementById('all-thoughts-list').innerHTML = filteredThoughts.map(renderCard).join('') || '<div class="empty-box">No matching thoughts found.</div>';
 
       // Actions View
-      document.getElementById('actions-list').innerHTML = drops.filter(d => d.type === 'Action').map(renderCard).join('') || '<p class="subtitle">No action items yet.</p>';
+      document.getElementById('completed-today-label').textContent = `${completedToday.length} completed today`;
+      document.getElementById('brief-due').textContent = dueToday.length;
+      document.getElementById('brief-overdue').textContent = overdue.length;
+      document.getElementById('brief-waiting').textContent = openActions.length;
 
-      // Today's Digest
-      document.getElementById('digest-list').innerHTML = drops.filter(d => d.isoDate === todayIso).map(renderCard).join('') || '<p class="subtitle">Nothing captured today yet.</p>';
+      const aQuery = document.getElementById('actions-search').value.toLowerCase();
+      const filteredActions = allActions.filter(d => {
+        const matchCat = filters.actionsCat === 'All' || d.category === filters.actionsCat;
+        const matchText = d.fullText.toLowerCase().includes(aQuery);
+        let matchStatus = true;
+        if (filters.actionsStatus === 'Active') matchStatus = !d.completed;
+        if (filters.actionsStatus === 'Due today') matchStatus = !d.completed && d.isoDate === today;
+        if (filters.actionsStatus === 'Overdue') matchStatus = !d.completed && d.isoDate < today;
+        if (filters.actionsStatus === 'Completed') matchStatus = d.completed;
+        return matchCat && matchText && matchStatus;
+      });
+      document.getElementById('actions-count').textContent = `${filteredActions.length} ${filteredActions.length === 1 ? 'action' : 'actions'}`;
+      document.getElementById('actions-list').innerHTML = filteredActions.map(renderCard).join('') || '<div class="empty-box">No matching actions. Drop a commitment or turn any thought into an action.</div>';
+
+      // Insights / Digest View
+      const chosenDate = document.getElementById('digest-date').value || today;
+      const digestDrops = drops.filter(d => {
+        const matchCat = filters.digestCat === 'All' || d.category === filters.digestCat;
+        if (!matchCat) return false;
+        if (filters.digestRange === 'Daily') return d.isoDate === chosenDate;
+        const days = parseInt(filters.digestRange, 10);
+        const cutoff = new Date();
+        cutoff.setDate(cutoff.getDate() - days);
+        return new Date(d.isoDate) >= cutoff;
+      });
+      document.getElementById('dig-drops').textContent = digestDrops.length;
+      document.getElementById('dig-thoughts').textContent = digestDrops.length;
+      document.getElementById('dig-loops').textContent = digestDrops.filter(d => d.type === 'Action' && !d.completed).length;
+      document.getElementById('digest-list').innerHTML = digestDrops.map(renderCard).join('') || '<div class="empty-box">No drops recorded for this period.</div>';
+
+      // Ask View
+      const askQ = document.getElementById('ask-input').value.trim().toLowerCase();
+      if (!askQ) {
+        document.getElementById('ask-results').innerHTML = '<div class="empty-box">Start typing above to search across all your saved thoughts and actions.</div>';
+      } else {
+        const words = askQ.split(/\s+/).filter(w => w.length > 2);
+        const matches = drops.filter(d => words.some(w => d.fullText.toLowerCase().includes(w) || d.category.toLowerCase().includes(w)));
+        document.getElementById('ask-results').innerHTML = matches.map(renderCard).join('') || '<div class="empty-box">No matching notes found for that query.</div>';
+      }
     }
 
     function renderCard(d) {
       return `
-        <div class="drop-card" style="opacity: ${d.completed ? '0.55' : '1'}">
+        <div class="drop-card" style="opacity: ${d.completed ? '0.6' : '1'}">
           <div class="drop-meta">
             <div class="badges">
               <span class="badge">${d.category}</span>
@@ -341,16 +487,28 @@
           </div>
           <div class="drop-title" style="text-decoration: ${d.completed ? 'line-through' : 'none'}">${escapeHtml(d.title)}</div>
           <div class="drop-body">${escapeHtml(d.body)}</div>
-          ${d.type === 'Action' ? `<button onclick="toggleComplete(${d.id})" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg);font-size:12px;font-weight:600;cursor:pointer;">${d.completed ? '↩ Undo' : '✓ Mark Done'}</button>` : ''}
+          ${d.type === 'Action' ? `<button onclick="toggleComplete(${d.id})" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:var(--input-bg);font-size:12px;font-weight:600;cursor:pointer;">${d.completed ? '↩ Undo' : '✓ Mark Done'}</button>` : ''}
         </div>
       `;
+    }
+
+    function copyDigestSummary() {
+      const count = document.getElementById('dig-drops').textContent;
+      const loops = document.getElementById('dig-loops').textContent;
+      const dateLabel = document.getElementById('digest-date').value;
+      const items = Array.from(document.querySelectorAll('#digest-list .drop-title')).map(el => `• ${el.textContent}`).join('\n');
+      const text = `KnowledgeCafe Summary (${dateLabel})\nDrops: ${count} | Open loops: ${loops}\n\n${items || 'No items'}`;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copy-btn');
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => btn.textContent = 'Copy summary', 1800);
+      });
     }
 
     function escapeHtml(str) {
       return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
 
-    // Navigation Tabs
     function switchTab(tabName) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById('view-' + tabName).classList.add('active');
@@ -359,7 +517,7 @@
       window.scrollTo(0, 0);
     }
 
-    // Voice to Text (Web Speech API)
+    // Voice to Text
     let recognition;
     let isRecording = false;
     if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
@@ -367,15 +525,11 @@
       recognition = new SpeechRecognition();
       recognition.continuous = true;
       recognition.interimResults = true;
-
       recognition.onresult = (event) => {
         let transcript = '';
-        for (let i = 0; i < event.results.length; i++) {
-          transcript += event.results[i][0].transcript;
-        }
+        for (let i = 0; i < event.results.length; i++) transcript += event.results[i][0].transcript;
         document.getElementById('note-input').value = transcript;
       };
-
       recognition.onend = () => {
         isRecording = false;
         document.getElementById('mic-ring').classList.remove('recording');
@@ -384,13 +538,9 @@
     }
 
     function toggleRecording() {
-      if (!recognition) {
-        alert('Voice recognition is not supported in this browser. Try Chrome or Safari.');
-        return;
-      }
-      if (isRecording) {
-        recognition.stop();
-      } else {
+      if (!recognition) return alert('Voice recognition is not supported in this browser.');
+      if (isRecording) recognition.stop();
+      else {
         recognition.start();
         isRecording = true;
         document.getElementById('mic-ring').classList.add('recording');
@@ -398,7 +548,6 @@
       }
     }
 
-    // Backup Notes via Gear Icon
     function exportNotes() {
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(drops, null, 2));
       const dl = document.createElement('a');
@@ -407,7 +556,7 @@
       dl.click();
     }
 
-    renderLists();
+    renderAll();
   </script>
 </body>
 </html>
