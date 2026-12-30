@@ -71,7 +71,6 @@
     .briefing-header h2 { font-size: 18px; font-weight: 700; }
     .briefing-sub { font-size: 13px; color: var(--text-muted); }
     .stats-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .stats-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .stat-box { background: var(--input-bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px 12px; }
     .stat-num { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
     .stat-num.danger { color: var(--danger); }
@@ -141,7 +140,6 @@
           <span class="chip active" data-cat="Other">Other</span>
           <span class="chip" data-cat="Work">Work</span>
           <span class="chip" data-cat="Personal">Personal</span>
-          <span class="chip" data-cat="Tasks">Tasks</span>
           <span class="chip" data-type="Action">✅ Mark as Action</span>
         </div>
 
@@ -167,10 +165,9 @@
         <h3>On your mind</h3>
         <button class="link-btn" onclick="switchTab('thoughts')">View all →</button>
       </div>
-      <div class="stats-grid-4">
+      <div class="stats-grid-3">
         <div class="stat-box"><div class="stat-num" id="count-work">0</div><div class="stat-label">Work</div></div>
         <div class="stat-box"><div class="stat-num" id="count-personal">0</div><div class="stat-label">Personal</div></div>
-        <div class="stat-box"><div class="stat-num" id="count-tasks">0</div><div class="stat-label">Tasks</div></div>
         <div class="stat-box"><div class="stat-num" id="count-loops">0</div><div class="stat-label">Open loops</div></div>
       </div>
 
@@ -178,7 +175,7 @@
       <div id="recent-list"></div>
     </div>
 
-    <!-- 2. THOUGHTS VIEW (Screenshot 3) -->
+    <!-- 2. THOUGHTS VIEW -->
     <div id="view-thoughts" class="view">
       <div class="eyebrow">YOUR LIBRARY</div>
       <h1>Thoughts.</h1>
@@ -188,14 +185,13 @@
         <span class="chip active" onclick="setFilter('thoughtsCat', 'All', this)">All</span>
         <span class="chip" onclick="setFilter('thoughtsCat', 'Work', this)">Work</span>
         <span class="chip" onclick="setFilter('thoughtsCat', 'Personal', this)">Personal</span>
-        <span class="chip" onclick="setFilter('thoughtsCat', 'Tasks', this)">Tasks</span>
         <span class="chip" onclick="setFilter('thoughtsCat', 'Other', this)">Other</span>
       </div>
       <div class="count-label" id="thoughts-count">0 thoughts</div>
       <div id="all-thoughts-list"></div>
     </div>
 
-    <!-- 3. ACTIONS VIEW (Screenshot 2) -->
+    <!-- 3. ACTIONS VIEW -->
     <div id="view-actions" class="view">
       <div class="eyebrow">FOLLOW THROUGH</div>
       <h1>My actions.</h1>
@@ -219,7 +215,6 @@
         <span class="chip active" onclick="setFilter('actionsCat', 'All', this)">All</span>
         <span class="chip" onclick="setFilter('actionsCat', 'Work', this)">Work</span>
         <span class="chip" onclick="setFilter('actionsCat', 'Personal', this)">Personal</span>
-        <span class="chip" onclick="setFilter('actionsCat', 'Tasks', this)">Tasks</span>
         <span class="chip" onclick="setFilter('actionsCat', 'Other', this)">Other</span>
       </div>
 
@@ -234,7 +229,7 @@
       <div id="actions-list"></div>
     </div>
 
-    <!-- 4. INSIGHTS / DAILY DIGEST VIEW (Screenshot 1) -->
+    <!-- 4. INSIGHTS / DAILY DIGEST VIEW -->
     <div id="view-insights" class="view">
       <div class="eyebrow">REFLECTION</div>
       <h1>Daily digest.</h1>
@@ -256,7 +251,6 @@
         <span class="chip active" onclick="setFilter('digestCat', 'All', this)">All</span>
         <span class="chip" onclick="setFilter('digestCat', 'Work', this)">Work</span>
         <span class="chip" onclick="setFilter('digestCat', 'Personal', this)">Personal</span>
-        <span class="chip" onclick="setFilter('digestCat', 'Tasks', this)">Tasks</span>
         <span class="chip" onclick="setFilter('digestCat', 'Other', this)">Other</span>
       </div>
 
@@ -360,7 +354,6 @@
       const lines = text.split('\n');
       const title = lines[0].slice(0, 60);
       const body = lines.length > 1 ? lines.slice(1).join('\n') : text;
-      const makeAction = isAction || selectedCategory === 'Tasks';
 
       drops.unshift({
         id: Date.now(),
@@ -368,7 +361,7 @@
         body,
         fullText: text,
         category: selectedCategory,
-        type: makeAction ? 'Action' : 'Thought',
+        type: isAction ? 'Action' : 'Thought',
         completed: false,
         completedDate: null,
         dateStr: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
@@ -411,7 +404,6 @@
       document.getElementById('capture-action-stats').textContent = `${openActions.length} outstanding · ${dueToday.length} due today · ${overdue.length} overdue`;
       document.getElementById('count-work').textContent = drops.filter(d => d.category === 'Work').length;
       document.getElementById('count-personal').textContent = drops.filter(d => d.category === 'Personal').length;
-      document.getElementById('count-tasks').textContent = drops.filter(d => d.category === 'Tasks').length;
       document.getElementById('count-loops').textContent = openActions.length;
       document.getElementById('recent-list').innerHTML = drops.slice(0, 5).map(renderCard).join('') || '<div class="empty-box">No drops yet. Write or record one above!</div>';
 
